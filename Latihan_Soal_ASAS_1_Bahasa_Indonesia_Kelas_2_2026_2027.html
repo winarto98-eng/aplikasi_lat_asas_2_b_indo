@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - Bahasa Indonesia Kelas 2 (Dua)</title>
+<style>
+  :root {
+    --primary: #e11d48;
+    --primary-dark: #be123c;
+    --secondary: #f97316;
+    --accent: #facc15;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 50%, #e0f2fe 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 92px;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #f97316 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(225, 29, 72, 0.28);
+    margin-bottom: 18px;
+    border: 3px solid #fff;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fef08a;
+    color: #9f1239;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .hero-title { font-size: 1.42rem; font-weight: 900; line-height: 1.25; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .hero-sub { font-size: 1.04rem; font-weight: 800; margin-top: 8px; color: #fef08a; }
+  .hero-year { font-size: 0.9rem; margin-top: 4px; opacity: 0.95; font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    border: 2px solid #fda4af;
+    margin-bottom: 16px;
+  }
+
+  /* Login Form */
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; font-size: 0.98rem; }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #f8fafc;
+  }
+  .form-input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.15); }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+  .pill { background: #fff1f2; border: 1.5px solid #fda4af; color: #be123c; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 14px; padding: 13px 18px;
+    font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #be123c, #e11d48); color: #fff; box-shadow: 0 4px 12px rgba(225,29,72,0.3); width: 100%; font-size: 1.06rem; }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+  .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+  .btn-outline { background: #fff; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 10px; }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky; top: 8px; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-radius: 16px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid #fda4af;
+    margin-bottom: 14px;
+  }
+  .timer-box {
+    background: #fef3c7; color: #b45309; border: 2px solid #fcd34d;
+    padding: 6px 12px; border-radius: 12px; font-weight: 900; font-size: 0.96rem;
+    display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+  }
+  .timer-box.urgent { background: #fee2e2; color: #dc2626; border-color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* Question Meta */
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px dashed #e2e8f0; }
+  .q-num-badge { background: #be123c; color: #fff; font-weight: 800; padding: 5px 14px; border-radius: 999px; font-size: 0.94rem; }
+  .q-type-badge { background: #fef3c7; color: #b45309; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
+  .q-elem-badge { background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+
+  .q-text { font-size: 1.06rem; line-height: 1.65; color: #0f172a; font-weight: 600; margin-bottom: 14px; }
+  .stimulus-box {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; text-align: center;
+  }
+  .story-box {
+    background: #fffbeb; border: 2px solid #fcd34d; border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 14px; text-align: left;
+    font-size: 0.98rem; line-height: 1.6; color: #1e293b;
+  }
+  .stimulus-caption { font-size: 0.86rem; color: #475569; font-weight: 700; margin-top: 8px; }
+
+  /* Options PG */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 15px;
+    background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .option-item:hover { border-color: #fb7185; background: #fff1f2; }
+  .option-item.selected { border-color: #e11d48; background: #ffe4e6; box-shadow: 0 3px 10px rgba(225,29,72,0.12); }
+  .option-item.correct-opt { border-color: #10b981 !important; background: #d1fae5 !important; }
+  .option-item.wrong-opt { border-color: #ef4444 !important; background: #fee2e2 !important; }
+  .opt-marker {
+    min-width: 34px; height: 34px; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 0.98rem;
+    border: 1.5px solid #cbd5e1;
+  }
+  .option-item.selected .opt-marker { background: #e11d48; color: #fff; border-color: #e11d48; }
+  .opt-label-text { font-size: 1rem; line-height: 1.48; font-weight: 600; padding-top: 4px; flex: 1; }
+
+  /* Text Inputs for Isian / Uraian */
+  .input-boxes-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .sub-input-group { background: #f8fafc; padding: 12px; border-radius: 14px; border: 1.5px solid #cbd5e1; }
+  .sub-input-label { font-size: 0.95rem; font-weight: 700; color: #9f1239; margin-bottom: 6px; display: block; }
+  .answer-input, .answer-textarea {
+    width: 100%; padding: 11px 14px; border: 2px solid #94a3b8; border-radius: 12px;
+    font-size: 1rem; font-weight: 600; background: #fff;
+  }
+  .answer-textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
+  .answer-input:focus, .answer-textarea:focus { outline: none; border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,0.15); }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px; border-radius: 16px; padding: 15px 16px;
+    border-width: 2.5px; border-style: solid; animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+  .feedback-wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+  .feedback-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-exp { font-size: 0.96rem; line-height: 1.55; color: #1e293b; background: rgba(255,255,255,0.88); padding: 11px 13px; border-radius: 10px; margin-top: 6px; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: #ffffff; border-top: 2px solid #e2e8f0;
+    padding: 10px 14px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .bottom-nav-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Map Grid */
+  .map-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px;
+  }
+  @media (max-width: 480px) { .map-grid { grid-template-columns: repeat(5, 1fr); } }
+  .map-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 2px solid #cbd5e1;
+    background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #334155;
+  }
+  .map-btn.active { border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,0.25); }
+  .map-btn.answered-correct { background: #10b981; color: #fff; border-color: #059669; }
+  .map-btn.answered-wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 22px; max-width: 420px; width: 100%;
+    padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 3px solid #fde68a;
+  }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+  /* Result Screen */
+  .score-circle {
+    width: 142px; height: 142px; border-radius: 50%;
+    background: linear-gradient(135deg, #be123c, #f97316);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 14px auto; border: 6px solid #fef08a; box-shadow: 0 10px 25px rgba(190,18,60,0.3);
+  }
+  .score-val { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+  .score-lbl { font-size: 0.85rem; font-weight: 700; opacity: 0.92; margin-top: 4px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .stat-box { padding: 14px; border-radius: 16px; text-align: center; font-weight: 800; }
+  .stat-correct { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+  .stat-wrong { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO HEADER -->
+  <div class="hero-card">
+    <div class="hero-badge">ASESMEN SUMATIF AKHIR SEMESTER 1 • KURIKULUM MERDEKA</div>
+    <div class="hero-title">
+      APLIKASI SEDERHANA<br>
+      LATIHAN SOAL ASAS 1<br>
+      SEKOLAH DASAR
+    </div>
+    <div class="hero-sub">Kelas : 2 (Dua) • Bahasa Indonesia</div>
+    <div class="hero-year">Tahun Ajaran 2026/2027</div>
+  </div>
+
+  <!-- SCREEN 1: IDENTITAS -->
+  <div id="screen-start" class="card">
+    <h2 style="text-align:center; color:#be123c; margin-bottom:6px; font-size:1.25rem;">Data Peserta Latihan</h2>
+    <p style="text-align:center; color:#64748b; font-size:0.92rem; margin-bottom:16px;">Isi nama lengkap dan kelasmu sebelum memulai latihan soal.</p>
+
+    <div class="info-pills">
+      <span class="pill">📚 30 Soal (15 PG, 10 Isian, 5 Uraian)</span>
+      <span class="pill">⏱️ Waktu 120 Menit</span>
+      <span class="pill">🔊 Efek Suara Otomatis</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" class="form-input" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" class="form-input" value="2 (Dua)" placeholder="Contoh: 2 A / 2 B" autocomplete="off">
+    </div>
+    <p id="start-error" style="color:#dc2626; font-weight:700; font-size:0.9rem; margin-bottom:12px; display:none;">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</p>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 Mulai Mengerjakan Soal</button>
+  </div>
+
+  <!-- SCREEN 2: EXAM -->
+  <div id="screen-exam" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div id="disp-student" style="font-weight:800; font-size:0.9rem; color:#1e293b;">Siswa</div>
+        <div id="disp-progress" style="font-size:0.8rem; color:#64748b; font-weight:700;">Terjawab: 0 / 30</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleMap()">🗺️ Peta Soal</button>
+        <div id="timer-display" class="timer-box">⏱️ 02:00:00</div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Map -->
+    <div id="question-map-card" class="card hidden" style="padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#be123c; font-size:0.95rem;">Peta Nomor Soal (1 – 30)</strong>
+        <button class="btn btn-sm btn-outline" onclick="toggleMap()">Tutup ✕</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; margin-top:6px; font-weight:700;">
+        <span style="color:#059669;">■ Benar</span>
+        <span style="color:#dc2626;">■ Salah</span>
+        <span style="color:#64748b;">□ Belum Dijawab</span>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </div>
+
+    <!-- Question Container -->
+    <div id="question-card" class="card"></div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="screen-result" class="card hidden">
+    <h2 style="text-align:center; color:#be123c; font-size:1.35rem;">🎉 Hasil Latihan ASAS 1</h2>
+    <p id="res-identity" style="text-align:center; font-weight:700; color:#475569; margin-top:4px;"></p>
+
+    <div class="score-circle">
+      <div class="score-val" id="res-score">0</div>
+      <div class="score-lbl">NILAI AKHIR</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box stat-correct">
+        <div style="font-size:1.6rem;" id="res-correct">0</div>
+        <div>Jawaban Benar</div>
+      </div>
+      <div class="stat-box stat-wrong">
+        <div style="font-size:1.6rem;" id="res-wrong">0</div>
+        <div>Jawaban Salah</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Ulangi Latihan Dari Awal</button>
+    </div>
+
+    <div id="full-review-container" class="hidden" style="margin-top:20px; border-top:2px dashed #cbd5e1; padding-top:16px;"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div id="bottom-nav" class="bottom-nav hidden">
+  <div class="bottom-nav-inner">
+    <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+    <button id="btn-finish" class="btn btn-danger" onclick="openConfirmModal()">🏁 Selesai</button>
+    <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">Berikutnya ➡️</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirm-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="font-size:2.6rem; margin-bottom:8px;">🤔</div>
+    <h3 style="color:#1e293b; font-size:1.15rem; line-height:1.4;">Apakah anda yakin akan mengumpulkan jawaban?</h3>
+    <p id="modal-unanswered-info" style="color:#64748b; font-size:0.9rem; margin-top:8px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-warning" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn btn-success" onclick="submitQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Synthesizer (No external audio files)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playSound(isCorrect) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.29);
+      });
+    } else {
+      [300, 220].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        gain.gain.setValueAtTime(0.18, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.29);
+      });
+    }
+  } catch (e) {}
+}
+
+// 30 Soal Presisi Mengikuti Kisi-Kisi Bahasa Indonesia SD Kelas 2 (Dua) Tahun Ajaran 2026/2027
+const questions = [
+  // === PILIHAN GANDA (Nomor 1 - 15) ===
+  {
+    num: 1, type: 'PG', level: 'C1 (Mengingat)', topic: 'Berhati-hati di jalan',
+    text: `Saat di jalan raya, Rina melihat rambu lalu lintas berbentuk belah ketupat yang berwarna dasar <b>kuning</b>. Rambu berwarna kuning tersebut berisi tanda ....`,
+    stimulus: `<svg viewBox="0 0 140 120" width="120" height="102">
+      <polygon points="70,10 125,60 70,110 15,60" fill="#facc15" stroke="#1e293b" stroke-width="5"/>
+      <text x="70" y="72" text-anchor="middle" font-size="38" font-weight="900" fill="#1e293b">!</text>
+    </svg><div class="stimulus-caption">Rambu Lalu Lintas Berwarna Kuning</div>`,
+    options: [
+      `Peringatan agar berhati-hati`,
+      `Larangan masuk kendaraan`,
+      `Perintah wajib belok kiri`
+    ],
+    answer: 0,
+    explanation: `Rambu lalu lintas berwarna dasar <b>kuning</b> adalah <b>rambu peringatan</b> untuk mengingatkan pengguna jalan agar berhati-hati.`
+  },
+  {
+    num: 2, type: 'PG', level: 'C1 (Mengingat)', topic: 'Keselamatan di jalan',
+    text: `Tempat menyeberang jalan raya yang aman bagi pejalan kaki dan ditandai dengan garis-garis putih melintang disebut ....`,
+    options: [
+      `Zebra cross`,
+      `Halte bus`,
+      `Tempat parkir`
+    ],
+    answer: 0,
+    explanation: `<b>Zebra cross</b> adalah jalur penyeberangan jalan dengan garis putih-hitam yang aman untuk pejalan kaki.`
+  },
+  {
+    num: 3, type: 'PG', level: 'C1 (Mengingat)', topic: 'Rambu lalu lintas',
+    text: `Perhatikan gambar rambu lalu lintas berbentuk segi delapan berwarna merah dengan tulisan <b>STOP</b> berikut! Arti rambu tersebut adalah ....`,
+    stimulus: `<svg viewBox="0 0 130 130" width="110" height="110">
+      <polygon points="42,10 88,10 120,42 120,88 88,120 42,120 10,88 10,42" fill="#dc2626" stroke="#ffffff" stroke-width="4"/>
+      <text x="65" y="73" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">STOP</text>
+    </svg><div class="stimulus-caption">Rambu Lalu Lintas STOP</div>`,
+    options: [
+      `Kendaraan wajib berhenti sejenak`,
+      `Kendaraan boleh melaju sangat cepat`,
+      `Kendaraan boleh parkir di tepi jalan`
+    ],
+    answer: 0,
+    explanation: `Rambu <b>STOP</b> berarti pengguna jalan <b>wajib berhenti</b> sejenak untuk memastikan keadaan aman sebelum melaju kembali.`
+  },
+  {
+    num: 4, type: 'PG', level: 'C2 (Memahami)', topic: 'Tempat umum',
+    text: `Di tepi jalan raya biasanya terdapat jalur khusus yang dibuat lebih tinggi daripada badan jalan. Fungsi utama <b>trotoar</b> tersebut adalah untuk ....`,
+    options: [
+      `Tempat berjalan bagi pejalan kaki`,
+      `Tempat parkir sepeda motor dan mobil`,
+      `Jalur balapan sepeda motor`
+    ],
+    answer: 0,
+    explanation: `<b>Trotoar</b> berfungsi sebagai jalur khusus bagi <b>pejalan kaki</b> agar aman dan terhindar dari kendaraan bermotor.`
+  },
+  {
+    num: 5, type: 'PG', level: 'C2 (Memahami)', topic: 'Keselamatan di jalan',
+    text: `Urutan langkah yang benar sebelum menyeberang jalan raya yang aman adalah ....`,
+    options: [
+      `Tengok kiri, tengok kanan, lalu tengok kiri lagi`,
+      `Langsung berlari cepat sambil menutup mata`,
+      `Menyeberang sambil bermain telepon genggam`
+    ],
+    answer: 0,
+    explanation: `Prosedur aman menyeberang jalan adalah berhenti di tepi jalan lalu melakukan <b>4T: Tunggu sebentar, Tengok kanan, Tengok kiri, Tengok kanan/kiri lagi</b> sebelum menyeberang.`
+  },
+  {
+    num: 6, type: 'PG', level: 'C2 (Memahami)', topic: 'Tata Bahasa kata Depan di',
+    text: `Penulisan kata depan <b>di</b> yang benar untuk menunjukkan tempat adalah ....`,
+    options: [
+      `Ayah bekerja <b>di kantor</b>.`,
+      `Ayah bekerja <b>dikantor</b>.`,
+      `Buku itu <b>dibaca</b> adik.`
+    ],
+    answer: 0,
+    explanation: `Kata depan <b>di</b> yang menunjukkan tempat ditulis <b>terpisah</b> dari kata yang mengikutinya, contohnya <b>di kantor</b>.`
+  },
+  {
+    num: 7, type: 'PG', level: 'C2 (Memahami)', topic: 'Jenis kalimat',
+    text: `Perhatikan kalimat berikut:<br><i>"Tutuplah pintu kelas itu dengan pelan!"</i><br><br>Kalimat di atas termasuk jenis kalimat ....`,
+    options: [
+      `Kalimat perintah`,
+      `Kalimat tanya`,
+      `Kalimat berita`
+    ],
+    answer: 0,
+    explanation: `Kalimat yang berisi permintaan atau suruhan untuk melakukan sesuatu dan diakhiri tanda seru (!) disebut <b>kalimat perintah</b>.`
+  },
+  {
+    num: 8, type: 'PG', level: 'C1 (Mengingat)', topic: 'Tanda Baca',
+    text: `Tanda baca yang tepat digunakan pada akhir <b>kalimat perintah</b> adalah tanda ....`,
+    options: [
+      `Tanda seru (!)`,
+      `Tanda tanya (?)`,
+      `Tanda koma (,)`
+    ],
+    answer: 0,
+    explanation: `Akhir kalimat perintah selalu menggunakan <b>tanda seru (!)</b>.`
+  },
+  {
+    num: 9, type: 'PG', level: 'C1 (Mengingat)', topic: 'Tempat Umum',
+    text: `Ibu pergi ke <b>pasar</b> setiap pagi. Fungsi utama tempat umum bernama pasar adalah sebagai tempat ....`,
+    options: [
+      `Jual beli berbagai kebutuhan sehari-hari`,
+      `Berobat dan merawat orang sakit`,
+      `Belajar mengajar bersama guru`
+    ],
+    answer: 0,
+    explanation: `<b>Pasar</b> adalah tempat umum bertemunya penjual dan pembeli untuk melakukan kegiatan <b>jual beli kebutuhan sehari-hari</b>.`
+  },
+  {
+    num: 10, type: 'PG', level: 'C2 (Memahami)', topic: 'Sikap Sosial',
+    text: `Saat bermain di halaman sekolah, temanmu terjatuh dan lututnya terluka. Sikap tolong-menolong yang sebaiknya kamu lakukan adalah ....`,
+    options: [
+      `Membantunya berdiri dan mengantarnya ke ruang UKS`,
+      `Menertawakannya lalu pergi meninggalkannya`,
+      `Membiarkannya menangis sendirian`
+    ],
+    answer: 0,
+    explanation: `Membantu teman yang terluka dan mengantarnya ke UKS merupakan wujud <b>sikap tolong-menolong</b> yang terpuji.`
+  },
+  {
+    num: 11, type: 'PG', level: 'C2 (Memahami)', topic: 'Aturan di Tempat Umum',
+    text: `Di taman kota terdapat tulisan <i>"Buanglah sampah pada tempatnya"</i>. Mengapa kita harus mematuhi aturan di tempat umum tersebut?`,
+    options: [
+      `Agar lingkungan tetap bersih, nyaman, dan tertib bagi semua pengunjung`,
+      `Supaya mendapat hadiah uang dari petugas taman`,
+      `Karena taman hanya milik satu orang saja`
+    ],
+    answer: 0,
+    explanation: `Mematuhi aturan di tempat umum menjaga <b>kebersihan, ketertiban, keamanan, dan kenyamanan bersama</b>.`
+  },
+  {
+    num: 12, type: 'PG', level: 'C2 (Memahami)', topic: 'Keluarga Unik',
+    text: `Keluarga Edo memiliki kebiasaan membaca buku bersama setiap malam, sedangkan keluarga Siti gemar berkebun di halaman pada hari Minggu. Hal tersebut menunjukkan bahwa setiap keluarga memiliki ....`,
+    options: [
+      `Keunikan dan kebiasaan baik yang berbeda-beda`,
+      `Kesamaan wajah dan hobi yang persis sama`,
+      `Aturan yang harus ditiru oleh semua orang`
+    ],
+    answer: 0,
+    explanation: `Setiap keluarga memiliki <b>keunikan</b> tersendiri, baik dari kebiasaan, suku, bahasa, maupun kegiatan bersama yang patut dihargai.`
+  },
+  {
+    num: 13, type: 'PG', level: 'C1 (Mengingat)', topic: 'Peran Keluarga',
+    text: `Salah satu peran utama <b>ayah</b> di dalam keluarga adalah ....`,
+    options: [
+      `Mencari nafkah dan melindungi anggota keluarga`,
+      `Bermain sepanjang hari tanpa bekerja`,
+      `Menggantikan tugas anak mengerjakan PR sekolah`
+    ],
+    answer: 0,
+    explanation: `<b>Ayah</b> berperan sebagai kepala keluarga yang <b>mencari nafkah, melindungi, dan membimbing</b> anggota keluarga.`
+  },
+  {
+    num: 14, type: 'PG', level: 'C3 (Menerapkan)', topic: 'Kalimat Aktif',
+    text: `Manakah di antara kalimat berikut yang merupakan <b>kalimat aktif</b> yang benar?`,
+    options: [
+      `Adik menyiram bunga di halaman.`,
+      `Bunga disiram oleh adik di halaman.`,
+      `Buku cerita dibaca oleh kakak.`
+    ],
+    answer: 0,
+    explanation: `<b>Adik menyiram bunga di halaman</b> adalah <b>kalimat aktif</b> karena subjek (Adik) melakukan pekerjaan yang ditandai predikat berawalan <b>me-</b> (menyiram).`
+  },
+  {
+    num: 15, type: 'PG', level: 'C3 (Menerapkan)', topic: 'Kalimat Pasif',
+    text: `Perhatikan kalimat aktif berikut:<br><i>"Ibu memasak sayur bayam."</i><br><br>Jika diubah menjadi <b>kalimat pasif</b> yang benar adalah ....`,
+    options: [
+      `Sayur bayam dimasak oleh ibu.`,
+      `Sayur bayam memasak ibu.`,
+      `Ibu dimasak sayur bayam.`
+    ],
+    answer: 0,
+    explanation: `Saat diubah menjadi kalimat pasif, objek (<i>sayur bayam</i>) menjadi subjek di depan, dan kata kerja <i>memasak</i> berubah menjadi <b>dimasak</b>: <i>"Sayur bayam dimasak oleh ibu."</i>`
+  },
+
+  // === ISIAN SINGKAT (Nomor 16 - 25) ===
+  {
+    num: 16, type: 'Isian', level: 'C2 (Memahami)', topic: 'Tata Bahasa di',
+    text: `Lengkapilah kalimat berikut dengan imbuhan/awalan <b>di-</b> yang tepat!<br><i>"Bola itu ...tendang oleh Beni ke arah gawang."</i>`,
+    fields: [{ label: 'Kata yang tepat untuk melengkapi kalimat:', accepted: ['ditendang', 'di'] }],
+    explanation: `Pada kalimat pasif, awalan <b>di-</b> ditulis serangkai dengan kata kerja: <b>ditendang</b>.`
+  },
+  {
+    num: 17, type: 'Isian', level: 'C2 (Memahami)', topic: 'Tata bahasa di',
+    text: `Lengkapilah kalimat pasif berikut dengan bentuk kata berawalan <b>di-</b> yang benar!<br><i>"Kue bolu buatan nenek ...makan oleh seluruh keluarga."</i>`,
+    fields: [{ label: 'Kata yang tepat untuk melengkapi kalimat:', accepted: ['dimakan', 'di'] }],
+    explanation: `Awalan <b>di-</b> pada kata kerja pasif ditulis digabung menjadi <b>dimakan</b>.`
+  },
+  {
+    num: 18, type: 'Isian', level: 'C2 (Memahami)', topic: 'Rambu Lalulintas Dilarang Parkir',
+    text: `Perhatikan gambar rambu lalu lintas huruf <b>P</b> yang dicoret garis merah berikut! Rambu tersebut memiliki arti <b>dilarang ...</b>`,
+    stimulus: `<svg viewBox="0 0 120 120" width="96" height="96">
+      <circle cx="60" cy="60" r="48" fill="#ffffff" stroke="#dc2626" stroke-width="10"/>
+      <text x="60" y="77" text-anchor="middle" font-size="52" font-weight="900" fill="#1e293b">P</text>
+      <line x1="26" y1="26" x2="94" y2="94" stroke="#dc2626" stroke-width="10"/>
+    </svg><div class="stimulus-caption">Rambu Lalu Lintas Huruf P Dicoret</div>`,
+    fields: [{ label: 'Lengkapi arti rambu "dilarang ...":', accepted: ['parkir', 'dilarang parkir'] }],
+    explanation: `Rambu huruf <b>P</b> dicoret garis merah berarti kendaraan <b>dilarang parkir</b> di area tersebut.`
+  },
+  {
+    num: 19, type: 'Isian', level: 'C2 (Memahami)', topic: 'Jenis Kalimat',
+    text: `Kalimat yang isinya melarang seseorang melakukan perbuatan yang tidak baik atau berbahaya (biasanya menggunakan kata <i>jangan</i> atau <i>dilarang</i>) disebut <b>kalimat ...</b>`,
+    fields: [{ label: 'Lengkapi istilah "kalimat ...":', accepted: ['larangan', 'kalimat larangan'] }],
+    explanation: `Kalimat yang berisi larangan melakukan suatu hal disebut <b>kalimat larangan</b>.`
+  },
+  {
+    num: 20, type: 'Isian', level: 'C1 (Mengingat)', topic: 'Lampu Lalu Lintas',
+    text: `Pada lampu lalu lintas, lampu berwarna <b>merah</b> artinya berhenti, lampu berwarna <b>kuning</b> artinya hati-hati, dan lampu berwarna <b>hijau</b> artinya ....`,
+    fields: [{ label: 'Arti lampu lalu lintas berwarna hijau:', accepted: ['jalan', 'berjalan', 'melaju', 'boleh jalan'] }],
+    explanation: `Lampu lalu lintas berwarna <b>hijau</b> berarti kendaraan diperbolehkan <b>jalan / melaju</b>.`
+  },
+  {
+    num: 21, type: 'Isian', level: 'C1 (Mengingat)', topic: 'Kosa Kata',
+    text: `Jalur khusus di tepi jalan raya yang disediakan untuk keselamatan para pejalan kaki disebut ....`,
+    fields: [{ label: 'Istilah jalur khusus pejalan kaki:', accepted: ['trotoar'] }],
+    explanation: `Jalur pejalan kaki di sisi jalan raya disebut <b>trotoar</b>.`
+  },
+  {
+    num: 22, type: 'Isian', level: 'C2 (Memahami)', topic: 'Membaca Gambar',
+    text: `Perhatikan gambar berikut! Siapakah yang sedang menyeberang jalan pada zebra cross dalam gambar tersebut?`,
+    stimulus: `<svg viewBox="0 0 280 130" width="240" height="112" style="max-width:100%;">
+      <rect x="0" y="75" width="280" height="55" fill="#475569" rx="6"/>
+      <rect x="40" y="83" width="200" height="8" fill="#ffffff"/>
+      <rect x="40" y="99" width="200" height="8" fill="#ffffff"/>
+      <rect x="40" y="115" width="200" height="8" fill="#ffffff"/>
+      <!-- Child wearing school uniform & backpack -->
+      <circle cx="140" cy="34" r="13" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+      <rect x="128" y="48" width="24" height="24" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="128" y="72" width="24" height="14" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+      <rect x="121" y="49" width="7" height="20" rx="3" fill="#2563eb"/>
+      <line x1="134" y1="86" x2="130" y2="104" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="146" y1="86" x2="152" y2="104" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg><div class="stimulus-caption">Gambar: Seorang anak berseragam merah putih membawa tas ransel</div>`,
+    fields: [{ label: 'Yang menyeberang jalan pada gambar adalah:', accepted: ['anak sekolah', 'siswa', 'murid', 'seorang anak', 'anak', 'pelajar', 'anak sd'] }],
+    explanation: `Berdasarkan gambar, terlihat seorang <b>anak sekolah / siswa</b> berseragam merah putih sedang menyeberang melalui zebra cross.`
+  },
+  {
+    num: 23, type: 'Isian', level: 'C2 (Memahami)', topic: 'Keluarga',
+    text: `Ibu selalu merawat anak-anaknya dengan sabar, penuh perhatian, dan kasih sayang. Sifat ibu tersebut menunjukkan bahwa ibu adalah sosok yang ....`,
+    fields: [{ label: 'Kata sifat yang tepat untuk ibu:', accepted: ['penyayang', 'baik', 'sabar', 'perhatian', 'pengasih'] }],
+    explanation: `Merawat dengan penuh cinta dan perhatian menunjukkan sifat ibu yang <b>penyayang</b>.`
+  },
+  {
+    num: 24, type: 'Isian', level: 'C3 (Menerapkan)', topic: 'Kalimat Pasif',
+    text: `Ubahlah kalimat aktif berikut menjadi <b>kalimat pasif</b>!<br>Kalimat aktif: <i>"Kakak membaca buku."</i><br>Kalimat pasif: <i>"Buku ... oleh kakak."</i>`,
+    fields: [{ label: 'Kata kerja pasif yang tepat:', accepted: ['dibaca'] }],
+    explanation: `Kata kerja aktif <i>membaca</i> diubah menjadi kata kerja pasif <b>dibaca</b> sehingga menjadi: <i>"Buku dibaca oleh kakak."</i>`
+  },
+  {
+    num: 25, type: 'Isian', level: 'C3 (Menerapkan)', topic: 'Membaca Grafik',
+    text: `Perhatikan grafik batang <b>Olahraga Kesukaan Siswa Kelas 2</b> berikut! Olahraga yang paling banyak disukai siswa adalah ....`,
+    stimulus: `<svg viewBox="0 0 280 150" width="250" height="134" style="max-width:100%;">
+      <line x1="40" y1="15" x2="40" y2="120" stroke="#334155" stroke-width="2"/>
+      <line x1="40" y1="120" x2="265" y2="120" stroke="#334155" stroke-width="2"/>
+      <!-- Bars -->
+      <rect x="60" y="35" width="42" height="85" fill="#e11d48" rx="4"/>
+      <text x="81" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">12 Siswa</text>
+      <text x="81" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Sepak Bola</text>
+
+      <rect x="132" y="65" width="42" height="55" fill="#0284c7" rx="4"/>
+      <text x="153" y="59" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">8 Siswa</text>
+      <text x="153" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Renang</text>
+
+      <rect x="204" y="85" width="42" height="35" fill="#f59e0b" rx="4"/>
+      <text x="225" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">5 Siswa</text>
+      <text x="225" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Senam</text>
+    </svg><div class="stimulus-caption">Grafik Batang Olahraga Kesukaan Siswa Kelas 2</div>`,
+    fields: [{ label: 'Nama olahraga yang paling banyak disukai:', accepted: ['sepak bola', 'sepakbola'] }],
+    explanation: `Berdasarkan grafik batang, batang tertinggi adalah <b>Sepak Bola</b> dengan jumlah 12 siswa.`
+  },
+
+  // === URAIAN (Nomor 26 - 30) ===
+  {
+    num: 26, type: 'Uraian', level: 'C3 (Menerapkan)', topic: 'Keselamatan',
+    text: `Jelaskan <b>3 langkah cara menyeberang jalan yang benar dan aman</b>!`,
+    fields: [
+      { label: '1. Langkah pertama sebelum menyeberang:', keywords: ['zebra', 'jembatan', 'tempat', 'berhenti', 'tepi', 'tunggu'] },
+      { label: '2. Langkah kedua saat memeriksa jalan:', keywords: ['tengok', 'lihat', 'kanan', 'kiri', 'menoleh'] },
+      { label: '3. Langkah ketiga saat menyeberang:', keywords: ['jalan', 'berjalan', 'aman', 'sepi', 'lari', 'hati'] }
+    ],
+    explanation: `Tiga langkah menyeberang jalan yang aman:<br>1. <b>Berhenti di tepi jalan</b> pada tempat penyeberangan yang aman (seperti zebra cross atau jembatan penyeberangan).<br>2. <b>Tengok kanan, tengok kiri, lalu tengok kanan/kiri lagi</b> untuk memastikan tidak ada kendaraan melaju cepat.<br>3. <b>Berjalan menyeberang dengan tenang dan hati-hati</b> (tidak berlari atau bermain HP) setelah jalan aman.`
+  },
+  {
+    num: 27, type: 'Uraian', level: 'C3 (Menerapkan)', topic: 'Kalimat Perintah',
+    text: `Buatlah <b>2 contoh kalimat perintah</b> tentang <b>keselamatan di jalan</b> dengan menggunakan tanda baca yang tepat!`,
+    fields: [
+      { label: '1. Contoh kalimat perintah pertama:', keywords: ['!', 'pakai', 'gunakan', 'berjalan', 'tengok', 'hati', 'patuhi', 'berhenti', 'seberang'] },
+      { label: '2. Contoh kalimat perintah kedua:', keywords: ['!', 'pakai', 'gunakan', 'berjalan', 'tengok', 'hati', 'patuhi', 'berhenti', 'seberang'] }
+    ],
+    explanation: `Contoh kalimat perintah tentang keselamatan di jalan (diakhiri tanda seru <b>!</b>):<br>1. <b>Gunakanlah helm saat membonceng sepeda motor!</b><br>2. <b>Berjalanlah di trotoar sebelah kiri dengan hati-hati!</b>`
+  },
+  {
+    num: 28, type: 'Uraian', level: 'C3 (Menerapkan)', topic: 'Membaca pemahaman',
+    text: `Bacalah cerita singkat berikut dengan saksama, lalu jawablah <b>2 pertanyaan</b> di bawahnya!<br>
+    <div class="story-box">
+      <b>Berangkat ke Sekolah</b><br>
+      Setiap pagi, Budi berangkat ke sekolah dengan berjalan kaki bersama kakaknya. Mereka selalu berjalan di atas trotoar sebelah kiri agar aman dari kendaraan. Sebelum menyeberang di depan gerbang sekolah, Budi dan kakaknya berhenti sejenak, menengok ke kanan dan ke kiri, lalu menyeberang melalui zebra cross.
+    </div>`,
+    fields: [
+      { label: '1. Bagaimana cara Budi berangkat ke sekolah setiap pagi?', keywords: ['jalan', 'berjalan', 'kaki', 'kakak'] },
+      { label: '2. Di manakah Budi dan kakaknya menyeberang jalan?', keywords: ['zebra', 'cross', 'gerbang', 'depan'] }
+    ],
+    explanation: `1. Budi berangkat ke sekolah dengan <b>berjalan kaki bersama kakaknya</b>.<br>2. Budi dan kakaknya menyeberang jalan melalui <b>zebra cross</b> di depan gerbang sekolah.`
+  },
+  {
+    num: 29, type: 'Uraian', level: 'C3 (Menerapkan)', topic: 'Keluarga Unik',
+    text: `Bacalah teks bacaan berikut, kemudian jawablah <b>2 pertanyaan</b> tentang keunikan keluarga di bawahnya!<br>
+    <div class="story-box">
+      <b>Keluarga Rara yang Unik</b><br>
+      Ayah Rara berasal dari Jawa, sedangkan Ibu Rara berasal dari Sunda. Di rumah, mereka berkomunikasi menggunakan bahasa Indonesia agar semua saling mengerti. Setiap hari Minggu pagi, keluarga Rara memiliki kebiasaan unik, yaitu membuat kue tradisional bersama-sama di dapur sambil bercerita.
+    </div>`,
+    fields: [
+      { label: '1. Dari manakah asal daerah Ayah dan Ibu Rara?', keywords: ['jawa', 'sunda'] },
+      { label: '2. Apa kebiasaan unik yang dilakukan keluarga Rara setiap Minggu pagi?', keywords: ['kue', 'membuat', 'dapur', 'bercerita', 'bersama'] }
+    ],
+    explanation: `1. Ayah Rara berasal dari <b>Jawa</b> dan Ibu Rara berasal dari <b>Sunda</b>.<br>2. Kebiasaan unik keluarga Rara setiap Minggu pagi adalah <b>membuat kue tradisional bersama-sama di dapur sambil bercerita</b>.`
+  },
+  {
+    num: 30, type: 'Uraian', level: 'C4 (Menganalisis)', topic: 'Keluarga Unik',
+    text: `Tuliskan <b>2 hal unik</b> yang dimiliki oleh <b>keluargamu sendiri</b> (misalnya kebiasaan bersama di rumah, makanan kesukaan keluarga, atau asal daerah orang tua)!`,
+    fields: [
+      { label: '1. Hal unik pertama dari keluargaku:', keywords: [' ', 'a', 'i', 'u', 'e', 'o'] },
+      { label: '2. Hal unik kedua dari keluargaku:', keywords: [' ', 'a', 'i', 'u', 'e', 'o'] }
+    ],
+    explanation: `Setiap keluarga memiliki keunikan yang istimewa! Contoh jawaban:<br>1. <b>Keluargaku selalu makan malam bersama di meja makan tanpa menonton TV.</b><br>2. <b>Ayahku berasal dari Wonogiri dan ibuku pandai memasak makanan tradisional.</b>`
+  }
+];
+
+let state = {
+  nama: '',
+  kelas: '',
+  currentIdx: 0,
+  answers: {},
+  evaluated: {},
+  timeLeft: 120 * 60,
+  timerId: null
+};
+
+function startQuiz() {
+  const nama = document.getElementById('input-nama').value.trim();
+  const kelas = document.getElementById('input-kelas').value.trim();
+  if (!nama || !kelas) {
+    document.getElementById('start-error').style.display = 'block';
+    return;
+  }
+  state.nama = nama;
+  state.kelas = kelas;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-exam').classList.remove('hidden');
+  document.getElementById('bottom-nav').classList.remove('hidden');
+  document.getElementById('disp-student').textContent = `${nama} • Kelas ${kelas}`;
+  buildMap();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const h = Math.floor(state.timeLeft / 3600);
+  const m = Math.floor((state.timeLeft % 3600) / 60);
+  const s = state.timeLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `⏱️ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (state.timeLeft <= 300) el.classList.add('urgent');
+}
+
+function buildMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = questions.map((q, idx) => {
+    let cls = 'map-btn';
+    if (idx === state.currentIdx) cls += ' active';
+    if (state.evaluated[idx] === true) cls += ' answered-correct';
+    else if (state.evaluated[idx] === false) cls += ' answered-wrong';
+    return `<button class="${cls}" onclick="goToQuestion(${idx})">${q.num}</button>`;
+  }).join('');
+  const answeredCount = Object.keys(state.evaluated).length;
+  document.getElementById('disp-progress').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function toggleMap() {
+  document.getElementById('question-map-card').classList.toggle('hidden');
+}
+
+function goToQuestion(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  buildMap();
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) goToQuestion(state.currentIdx - 1);
+}
+
+function nextQuestion() {
+  if (state.currentIdx < questions.length - 1) goToQuestion(state.currentIdx + 1);
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = questions[idx];
+  const card = document.getElementById('question-card');
+  const isEvaluated = idx in state.evaluated;
+  const isCorrect = state.evaluated[idx];
+
+  const typeLabel = q.type === 'PG' ? 'Pilihan Ganda' :
+                    q.type === 'Isian' ? 'Isian Singkat' : 'Uraian';
+
+  let bodyHTML = `
+    <div class="q-header">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="q-num-badge">Soal No. ${q.num}</span>
+        <span class="q-type-badge">${typeLabel}</span>
+      </div>
+      <span class="q-elem-badge">${q.level}</span>
+    </div>
+    <div style="font-size:0.86rem; color:#64748b; font-weight:700; margin-bottom:8px;">Materi Pokok: ${q.topic}</div>
+    <div class="q-text">${q.text}</div>
+  `;
+
+  if (q.stimulus) {
+    bodyHTML += `<div class="stimulus-box">${q.stimulus}</div>`;
+  }
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C'];
+    const userAns = state.answers[idx];
+    bodyHTML += `<div class="options-list">`;
+    q.options.forEach((opt, oIdx) => {
+      let cls = 'option-item';
+      if (userAns === oIdx) cls += ' selected';
+      if (isEvaluated) {
+        if (oIdx === q.answer) cls += ' correct-opt';
+        else if (userAns === oIdx && oIdx !== q.answer) cls += ' wrong-opt';
+      }
+      bodyHTML += `
+        <div class="${cls}" onclick="selectPG(${idx}, ${oIdx})">
+          <div class="opt-marker">${letters[oIdx]}</div>
+          <div class="opt-label-text">${opt}</div>
+        </div>`;
+    });
+    bodyHTML += `</div>`;
+  } else {
+    const savedVals = state.answers[idx] || q.fields.map(() => '');
+    bodyHTML += `<div class="input-boxes-wrap">`;
+    q.fields.forEach((f, fIdx) => {
+      const inpId = `inp-${idx}-${fIdx}`;
+      if (q.type === 'Uraian') {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <textarea id="${inpId}" class="answer-textarea"
+                      oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                      placeholder="Tuliskan jawabanmu di sini...">${savedVals[fIdx] || ''}</textarea>
+          </div>`;
+      } else {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <input type="text" id="${inpId}" class="answer-input" value="${savedVals[fIdx] || ''}"
+                   oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                   placeholder="Ketik jawaban di sini...">
+          </div>`;
+      }
+    });
+    bodyHTML += `</div>
+      <button class="btn btn-success" style="margin-top:12px; width:100%;" onclick="checkTextAnswer(${idx})">✔️ Periksa Jawaban</button>`;
+  }
+
+  if (isEvaluated) {
+    bodyHTML += `
+      <div class="feedback-box ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+        <div class="feedback-title">${isCorrect ? '✅ JAWABAN BENAR' : '❌ JAWABAN SALAH'}</div>
+        <div class="feedback-exp"><strong>Pembahasan:</strong><br>${q.explanation}</div>
+      </div>`;
+  }
+
+  card.innerHTML = bodyHTML;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-prev').style.opacity = idx === 0 ? '0.5' : '1';
+  document.getElementById('btn-next').disabled = idx === questions.length - 1;
+  document.getElementById('btn-next').style.opacity = idx === questions.length - 1 ? '0.5' : '1';
+}
+
+function selectPG(qIdx, oIdx) {
+  state.answers[qIdx] = oIdx;
+  const isCorrect = oIdx === questions[qIdx].answer;
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function saveTextInput(qIdx, fIdx, val) {
+  if (!state.answers[qIdx]) state.answers[qIdx] = questions[qIdx].fields.map(() => '');
+  state.answers[qIdx][fIdx] = val;
+}
+
+function normalizeStr(s) {
+  return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function checkTextAnswer(qIdx) {
+  const q = questions[qIdx];
+  const vals = state.answers[qIdx] || [];
+  if (vals.some(v => !v || !v.trim())) {
+    alert('Harap lengkapi semua kotak jawaban terlebih dahulu!');
+    return;
+  }
+
+  // Untuk soal uraian no 27 (2 contoh kalimat perintah) & no 30 (2 hal unik keluarga sendiri), pastikan 2 jawaban berbeda
+  if ([27, 30].includes(q.num)) {
+    const normVals = vals.map(v => normalizeStr(v));
+    const uniqueCount = new Set(normVals).size;
+    const allValid = q.fields.every((f, i) => normVals[i].length >= 5 && f.keywords.some(kw => normVals[i].includes(kw)));
+    const isCorrect = allValid && uniqueCount === q.fields.length;
+    state.evaluated[qIdx] = isCorrect;
+    playSound(isCorrect);
+    renderQuestion();
+    buildMap();
+    return;
+  }
+
+  const isCorrect = q.fields.every((f, i) => {
+    const userVal = normalizeStr(vals[i]);
+    if (f.accepted) {
+      return f.accepted.some(acc => normalizeStr(acc) === userVal);
+    } else if (f.keywords) {
+      return userVal.length >= 3 && f.keywords.some(kw => userVal.includes(kw.toLowerCase()));
+    }
+    return false;
+  });
+
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function openConfirmModal() {
+  const answered = Object.keys(state.evaluated).length;
+  const remaining = questions.length - answered;
+  document.getElementById('modal-unanswered-info').textContent =
+    remaining > 0 ? `Masih ada ${remaining} soal yang belum diperiksa/dijawab.` : `Semua 30 soal sudah dikerjakan dengan baik!`;
+  document.getElementById('confirm-modal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.remove('show');
+}
+
+function submitQuiz() {
+  closeConfirmModal();
+  if (state.timerId) clearInterval(state.timerId);
+
+  let correctCount = 0;
+  questions.forEach((q, idx) => {
+    if (state.evaluated[idx] === true) correctCount++;
+  });
+  const wrongCount = questions.length - correctCount;
+  const score = Math.round((correctCount / questions.length) * 100);
+
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('bottom-nav').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  document.getElementById('res-identity').textContent = `${state.nama} • Kelas ${state.kelas}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = correctCount;
+  document.getElementById('res-wrong').textContent = wrongCount;
+}
+
+function toggleFullReview() {
+  const cont = document.getElementById('full-review-container');
+  cont.classList.toggle('hidden');
+  if (!cont.classList.contains('hidden') && !cont.innerHTML) {
+    cont.innerHTML = `<h3 style="color:#be123c; margin-bottom:12px;">Pembahasan Lengkap 30 Soal</h3>` +
+      questions.map((q, idx) => {
+        const ok = state.evaluated[idx] === true;
+        return `
+          <div style="border:2px solid ${ok ? '#6ee7b7' : '#fca5a5'}; background:${ok ? '#f0fdf4' : '#fef2f2'}; border-radius:14px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:800; color:${ok ? '#065f46' : '#991b1b'}; margin-bottom:4px;">
+              No. ${q.num} (${q.type} • ${q.level}) — ${ok ? '✅ BENAR' : '❌ SALAH / BELUM DIJAWAB'}
+            </div>
+            <div style="font-size:0.95rem; font-weight:600; margin-bottom:6px;">${q.text}</div>
+            ${q.stimulus ? `<div class="stimulus-box">${q.stimulus}</div>` : ''}
+            <div style="font-size:0.92rem; background:#fff; padding:9px 11px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Pembahasan:</strong><br>${q.explanation}
+            </div>
+          </div>`;
+      }).join('');
+  }
+}
+</script>
+</body>
+</html>
